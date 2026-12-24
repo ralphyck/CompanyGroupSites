@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme.js?v=20261224"></script>
+  <title>Log in — fasthost.hk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vivid.css?v=20261224"><script>FH_THEME.swap()</script>
+</head>
+<body>
+  <div class="auth">
+    <div class="auth-art">
+      <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+
+      <a class="brand" href="index.html">
+        <img src="assets/fasthost-logo-cropped.png" alt="fasthost.hk" class="brand-logo">
+      </a>
+
+      <div class="auth-copy">
+        <h2>Small hosting for people <span style="text-decoration:underline;text-decoration-color:#ffd23f;text-decoration-thickness:6px;text-underline-offset:4px">building small, useful things</span> on the web.</h2>
+        <p>Real engineers, one honest pricing page, and a control panel that respects your time. Since 2018.</p>
+      </div>
+
+      <div class="auth-foot">
+        <div class="stat-line">
+          <div><span>24/7</span>human support</div>
+          <div><span>99.98%</span>uptime (90d)</div>
+          <div><span>&lt;2h</span>median support</div>
+        </div>
+        <div>© 2026 fasthost.hk · all systems normal</div>
+      </div>
+    </div>
+
+    <div class="auth-form">
+      <div class="form-inner">
+        <div class="seg" role="tablist">
+          <button class="on" data-tab="login" type="button">Log in</button>
+          <button data-tab="signup" type="button">Create account</button>
+        </div>
+
+        <div id="pane-login">
+          <h1>Welcome back.</h1>
+          <p class="sub">Log in to your dashboard.</p>
+
+          <div class="oauth">
+            <a href="#" data-portal="github" data-mode="login"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6C20.6 22.3 24 17.8 24 12.5 24 5.9 18.6.5 12 .5z"/></svg> Continue with GitHub</a>
+            <a href="#" data-portal="google" data-mode="login"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.6-.2-2.3H12v4.4h6c-.3 1.4-1 2.5-2.2 3.3v2.7h3.5c2-1.9 3.3-4.6 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9C3.8 20.5 7.6 23 12 23z"/><path fill="#FBBC04" d="M5.7 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2C1.3 8.5.9 10.2.9 12s.4 3.5 1.1 5l3.7-2.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1C17.4 2.2 14.9 1 12 1 7.6 1 3.8 3.5 2 7l3.7 2.9c.9-2.6 3.4-4.5 6.3-4.5z"/></svg> Continue with Google</a>
+          </div>
+
+          <div class="divider">OR WITH EMAIL</div>
+
+          <a href="#" class="btn btn-primary btn-block" data-portal="email" data-mode="login">Log in with email →</a>
+          <p class="portal-note">You'll continue securely on portal.fasthost.hk.</p>
+          <div class="fine">No account? <a href="#" data-goto="signup">Create one</a> · takes 30 seconds</div>
+        </div>
+
+        <div id="pane-signup" style="display:none">
+          <h1>Get started.</h1>
+          <p class="sub">30 seconds. No credit card until you pick a plan.</p>
+
+          <div class="oauth">
+            <a href="#" data-portal="github" data-mode="signup"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6C20.6 22.3 24 17.8 24 12.5 24 5.9 18.6.5 12 .5z"/></svg> Sign up with GitHub</a>
+            <a href="#" data-portal="google" data-mode="signup"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.6-.2-2.3H12v4.4h6c-.3 1.4-1 2.5-2.2 3.3v2.7h3.5c2-1.9 3.3-4.6 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9C3.8 20.5 7.6 23 12 23z"/><path fill="#FBBC04" d="M5.7 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2C1.3 8.5.9 10.2.9 12s.4 3.5 1.1 5l3.7-2.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1C17.4 2.2 14.9 1 12 1 7.6 1 3.8 3.5 2 7l3.7 2.9c.9-2.6 3.4-4.5 6.3-4.5z"/></svg> Sign up with Google</a>
+          </div>
+
+          <div class="divider">OR WITH EMAIL</div>
+
+          <a href="#" class="btn btn-primary btn-block" data-portal="email" data-mode="signup">Sign up with email →</a>
+          <p class="portal-note">You'll continue securely on portal.fasthost.hk.</p>
+          <div class="fine">By continuing you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- HostBill portal hand-off ----
+    // Login happens on HostBill (portal.fasthost.hk); this page never handles passwords.
+    // google / github: paste HostBill's social-login start URLs here once enabled in HostBill.
+    window.FH_PORTAL = {
+      login:  'https://portal.fasthost.hk/?cmd=login',
+      signup: 'https://portal.fasthost.hk/?cmd=signup',
+      google: '',
+      github: ''
+    };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('[data-portal]'); if (!a) return;
+      e.preventDefault();
+      const P = window.FH_PORTAL, kind = a.dataset.portal, mode = a.dataset.mode;
+      window.location.href = (kind !== 'email' && P[kind]) ? P[kind] : P[mode];
+    });
+  </script>
+  <script>
+    const tabs = document.querySelectorAll('.seg button');
+    function setTab(t) {
+      tabs.forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+      document.getElementById('pane-login').style.display = t === 'login' ? '' : 'none';
+      document.getElementById('pane-signup').style.display = t === 'signup' ? '' : 'none';
+    }
+    tabs.forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+    document.addEventListener('click', e => {
+      const g = e.target.closest('[data-goto]');
+      if (g) { e.preventDefault(); setTab(g.dataset.goto); }
+    });
+  </script>
+  <script src="i18n/dict-core.js?v=20261224"></script><script src="i18n/dict-pages.js?v=20261224"></script><script src="i18n/dict-legal.js?v=20261224"></script><script src="i18n/dict-neon.js?v=20261224"></script>
+  <script src="i18n.js?v=20261224"></script>
+</body>
+</html>

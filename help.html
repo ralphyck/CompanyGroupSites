@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme.js?v=20261224"></script>
+  <title>Help centre — fasthost.hk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vivid.css?v=20261224"><script>FH_THEME.swap()</script>
+  <link rel="stylesheet" href="docs/docs.css?v=20261224"><script>FH_THEME.swap()</script>
+</head>
+<body data-page="support">
+  <div id="nav-slot"></div>
+
+  <section class="phero">
+    <div class="shape three"></div><div class="shape four"></div>
+    <div class="wrap phero-in">
+      <div class="crumbs" id="crumbs" data-no-i18n><a href="support.html">Support</a><span>/</span><span>Help centre</span></div>
+      <h1 id="hc-title" style="margin:6px 0 0" data-no-i18n>Help centre</h1>
+      <form class="dsearch hc-search" id="hc-search" role="search">
+        <input type="search" id="hc-q" placeholder="Search help — try 'nameservers' or 'ssl'" aria-label="Search help articles">
+        <button type="submit" id="hc-go" data-no-i18n>Search</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="wrap hc-layout">
+      <aside class="hc-side">
+        <h4 id="hc-topics-h" data-no-i18n>Topics</h4>
+        <nav id="hc-nav" data-no-i18n></nav>
+        <div class="side-help" id="side-help" data-no-i18n>Can't find it? Email <a href="mailto:support@fasthost.hk">support@fasthost.hk</a> or call <a href="tel:+85228020318">(852) 2802-0318</a>.</div>
+      </aside>
+      <main id="hc-main" aria-live="polite" data-no-i18n></main>
+    </div>
+  </section>
+
+  <div id="foot-slot"></div>
+  <script src="partials.js?v=20261224"></script>
+  <script src="docs/docs-data.js?v=20261224"></script><script src="docs/docs-data-2.js?v=20261224"></script>
+  <script src="docs/docs-zh-hant-1.js?v=20261224"></script><script src="docs/docs-zh-hant-2.js?v=20261224"></script>
+  <script src="docs/docs-zh-hans-1.js?v=20261224"></script><script src="docs/docs-zh-hans-2.js?v=20261224"></script>
+  <script src="docs/docs-lang.js?v=20261224"></script>
+  <script src="i18n/dict-core.js?v=20261224"></script><script src="i18n/dict-pages.js?v=20261224"></script><script src="i18n/dict-legal.js?v=20261224"></script><script src="i18n/dict-neon.js?v=20261224"></script>
+  <script src="i18n.js?v=20261224"></script>
+  <script>
+  (function () {
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const main = document.getElementById('hc-main'), nav = document.getElementById('hc-nav');
+    const crumbs = document.getElementById('crumbs'), title = document.getElementById('hc-title');
+    const q = document.getElementById('hc-q');
+    let D, U, T, A;
+    const byId = id => A.find(a => a.id === id);
+    const topicOf = id => T.find(t => t.id === id);
+    const inTopic = id => A.filter(a => a.topic === id);
+    const tbcFix = html => html.replace(/(<span class="tbc">)(to confirm|待確認|待确认)(:|：)?\s*/g, (m, a) => a + U.tbc + (D.lang === 'en' ? ': ' : '：'));
+
+    const item = (a, showTopic) => `<a href="#/article/${a.id}">${showTopic ? `<span class="tag-t">${topicOf(a.topic).cat}</span>` : ''}<b>${esc(a.title)}</b><small>${esc(a.summary)}</small></a>`;
+    const crumb = parts => `<a href="support.html">${U.support}</a><span>/</span>` + parts.map((p, i) => i < parts.length - 1 ? `<a href="${p[1]}">${esc(p[0])}</a><span>/</span>` : `<span>${esc(p[0])}</span>`).join('');
+
+    function chrome() {
+      D = window.FH_DOCS_L(); U = D.ui; T = D.topics; A = D.articles;
+      q.placeholder = U.placeholder; q.setAttribute('data-i18n-placeholder', U.placeholder);
+      document.getElementById('hc-go').textContent = U.search;
+      document.getElementById('hc-topics-h').textContent = U.topics;
+      document.getElementById('side-help').innerHTML = `${U.cantFind} <a href="mailto:support@fasthost.hk">support@fasthost.hk</a> ${U.orCall} <a href="tel:+85228020318">(852) 2802-0318</a>${D.lang === 'en' ? '.' : '。'}`;
+    }
+    function renderNav(active) {
+      nav.innerHTML = `<a href="#/" class="${!active ? 'on' : ''}">${U.allTopics}</a>` +
+        T.map(t => `<a href="#/topic/${t.id}" class="${active === t.id ? 'on' : ''}">${esc(t.title)}<span>${inTopic(t.id).length}</span></a>`).join('');
+    }
+    function hub() {
+      renderNav(null);
+      crumbs.innerHTML = crumb([[U.hc, '#/']]);
+      title.textContent = U.hc;
+      document.title = U.hc + ' — fasthost.hk';
+      main.innerHTML = `
+        <div class="hc-grid">${T.map(t => `
+          <a class="hc-topic" href="#/topic/${t.id}">
+            <span class="cat">${t.cat}</span><h3>${esc(t.title)}</h3><p>${esc(t.blurb)}</p>
+            <span class="n">${U.articles(inTopic(t.id).length)}</span>
+          </a>`).join('')}</div>
+        <h2 class="hc-sec-title">${U.popular}</h2>
+        <div class="hc-list">${D.popular.map(byId).filter(Boolean).map(a => item(a, true)).join('')}</div>`;
+    }
+    function topic(id) {
+      const t = topicOf(id); if (!t) return hub();
+      renderNav(id);
+      crumbs.innerHTML = crumb([[U.hc, '#/'], [t.title, '#/topic/' + id]]);
+      title.textContent = t.title;
+      document.title = t.title + ' — ' + U.hc + ' — fasthost.hk';
+      main.innerHTML = `<p style="margin-bottom:20px;color:var(--soft)">${esc(t.blurb)}</p><div class="hc-list">${inTopic(id).map(a => item(a)).join('')}</div>`;
+    }
+    function article(id) {
+      const a = byId(id); if (!a) return hub();
+      const t = topicOf(a.topic);
+      renderNav(a.topic);
+      crumbs.innerHTML = crumb([[U.hc, '#/'], [t.title, '#/topic/' + t.id], [a.title, '']]);
+      title.textContent = t.title;
+      document.title = a.title + ' — fasthost.hk';
+      const rel = inTopic(a.topic).filter(x => x.id !== id).slice(0, 3);
+      main.innerHTML = `
+        <article class="hc-art">
+          <span class="eyebrow">${t.cat}</span>
+          <h1>${esc(a.title)}</h1>
+          <p class="lede">${esc(a.summary)}</p>
+          ${tbcFix(a.body)}
+          <div class="hc-foot">
+            <div class="helpful" id="helpful">${U.helpful} <button type="button" data-h="yes">${U.yes}</button><button type="button" data-h="no">${U.no}</button></div>
+            <div class="stuck"><div><b>${U.stuck}</b><br>${U.stuckSub}</div><a class="btn btn-primary btn-sm" href="mailto:support@fasthost.hk?subject=${encodeURIComponent('Help: ' + a.title)}">${U.emailBtn}</a></div>
+            ${rel.length ? `<div class="related"><h3>${U.related}</h3><div class="hc-list">${rel.map(x => item(x)).join('')}</div></div>` : ''}
+            <p class="small" style="color:var(--mute)">${U.updated} ${D.updated}</p>
+          </div>
+        </article>`;
+    }
+    function search(term) {
+      renderNav(null);
+      crumbs.innerHTML = crumb([[U.hc, '#/'], [U.results, '']]);
+      title.textContent = U.results;
+      q.value = term;
+      const words = term.toLowerCase().split(/\s+/).filter(Boolean);
+      const strip = h => h.replace(/<[^>]+>/g, ' ').toLowerCase();
+      const scored = A.map(a => {
+        const en = window.FH_DOCS.articles.find(x => x.id === a.id);
+        const ti = (a.title + ' ' + en.title).toLowerCase(), su = (a.summary + ' ' + en.summary).toLowerCase(), bo = strip(a.body + ' ' + en.body);
+        let s = 0;
+        for (const w of words) { const t1 = ti.includes(w), t2 = su.includes(w), t3 = bo.includes(w); if (!t1 && !t2 && !t3) { s = -999; break; } s += (t1 ? 5 : 0) + (t2 ? 3 : 0) + (t3 ? 1 : 0); }
+        return { a, s };
+      }).filter(x => x.s > 0).sort((x, y) => y.s - x.s);
+      main.innerHTML = scored.length
+        ? `<p style="margin-bottom:16px;color:var(--soft)">${esc(U.found(scored.length, term))}</p><div class="hc-list">${scored.map(x => item(x.a, true)).join('')}</div>`
+        : `<div class="empty">${esc(U.none(term))}<br>${U.noneHint} <a href="mailto:support@fasthost.hk" style="color:var(--blue);font-weight:700">${U.emailSupport}</a>${D.lang === 'en' ? '.' : '。'}</div>`;
+    }
+    function route(keepScroll) {
+      chrome();
+      const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+      const [kind, ...rest] = h.split('/'); const arg = rest.join('/');
+      if (kind === 'topic') topic(arg);
+      else if (kind === 'article') article(arg);
+      else if (kind === 'search' && arg) search(arg);
+      else hub();
+      if (!keepScroll) window.scrollTo(0, 0);
+    }
+    document.getElementById('hc-search').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = q.value.trim(); if (v) location.hash = '#/search/' + encodeURIComponent(v);
+    });
+    main.addEventListener('click', e => {
+      const b = e.target.closest('[data-h]'); if (!b) return;
+      document.getElementById('helpful').innerHTML = b.dataset.h === 'yes' ? U.thanks : `${U.sorry} <a href="mailto:support@fasthost.hk" style="color:var(--blue);font-weight:700">${U.tellUs}</a>${D.lang === 'en' ? '.' : '。'}`;
+    });
+    window.addEventListener('hashchange', () => route(false));
+    document.addEventListener('langchange', () => route(true));
+    document.addEventListener('DOMContentLoaded', () => route(false));
+  })();
+  </script>
+</body>
+</html>

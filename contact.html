@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme.js?v=20261224"></script>
+  <title>Contact — fasthost.hk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vivid.css?v=20261224"><script>FH_THEME.swap()</script>
+</head>
+<body data-page="contact">
+  <div id="nav-slot"></div>
+
+  <section class="phero">
+    <div class="shape two"></div><div class="shape three"></div>
+    <div class="wrap phero-in">
+      <span class="pill flat">contact</span>
+      <h1>Say hi. An actual person will read this.</h1>
+      <p class="lede">Sales questions, custom migrations, press — all go here.</p>
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="wrap contact-grid">
+      <form class="form-card" id="contact-form" action="contact.php" method="post" novalidate>
+        <div class="cf-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="t" value="">
+        <div class="field-row">
+          <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" placeholder="Jamie Doe" maxlength="100" required autocomplete="name"></div>
+          <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" placeholder="jamie@example.com" maxlength="150" required autocomplete="email"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-topic">What's this about?</label>
+            <select id="cf-topic" name="topic">
+              <option value="Pre-sales question">Pre-sales question</option>
+              <option value="Migration help">Migration help</option>
+              <option value="Custom / enterprise plan">Custom / enterprise plan</option>
+              <option value="Press / partnership">Press / partnership</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-host">Current host <span>(optional)</span></label>
+            <input id="cf-host" name="host" type="text" placeholder="e.g. Bluehost, Hostinger…" maxlength="100">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" maxlength="5000" required placeholder="Tell us what you're trying to do. The more detail, the more useful our reply."></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send message →</button>
+        <p class="form-note" id="cf-status" role="status" aria-live="polite">We reply within 2 hours during business days, usually faster.</p>
+      </form>
+
+      <aside>
+        <div class="panel">
+          <h3>Direct channels</h3>
+          <div class="info-block">
+            <div class="label">EXISTING CUSTOMERS</div>
+            <div class="val"><a href="mailto:support@fasthost.hk">support@fasthost.hk</a><small>Or use the ticket link inside your dashboard</small></div>
+          </div>
+          <div class="info-block" style="border-bottom:0">
+            <div class="label">SALES</div>
+            <div class="val"><a href="mailto:sales@fasthost.hk">sales@fasthost.hk</a><small>Higher-volume, agencies, custom SLAs</small></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:16px;background:#eef3ff;border-color:#d9e2fb">
+          <h3 style="font-size:16px">Where we are</h3>
+          <p style="font-size:13.5px;margin-top:6px">Hong Kong based service provider</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div id="foot-slot"></div>
+  <script src="partials.js?v=20261224"></script>
+  <script src="i18n/dict-core.js?v=20261224"></script><script src="i18n/dict-pages.js?v=20261224"></script><script src="i18n/dict-legal.js?v=20261224"></script><script src="i18n/dict-neon.js?v=20261224"></script>
+  <script src="i18n.js?v=20261224"></script>
+  <script>
+    // Contact form → contact.php (emails sales@fasthost.hk). See README "Contact form".
+    (function () {
+      const form = document.getElementById('contact-form'); if (!form) return;
+      const status = document.getElementById('cf-status');
+      const noteDefault = status ? status.textContent : '';
+      const btn = form.querySelector('button[type=submit]');
+      const stamp = () => { form.elements.t.value = Date.now(); };
+      stamp();
+      const say = (msg, kind) => { status.textContent = msg; status.className = 'form-note cf-status ' + (kind || ''); if (window.i18n) window.i18n.apply(status.parentElement); };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const d = new FormData(form);
+        const name = String(d.get('name') || '').trim(), email = String(d.get('email') || '').trim(), msg = String(d.get('message') || '').trim();
+        if (!name || !email || !msg) return say('Please fill in your name, email and message.', 'err');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err');
+        btn.disabled = true; say('Sending…');
+        try {
+          const r = await fetch(form.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+          const j = await r.json().catch(() => ({}));
+          if (r.ok && j.ok) { form.reset(); stamp(); say("Thanks! Your message has been sent. We'll reply within about 2 hours.", 'ok'); }
+          else if (j.code === 'rate' || j.code === 'fast') say('Please wait a moment before sending again.', 'err');
+          else if (j.code === 'email') say('Please enter a valid email address.', 'err');
+          else if (j.code === 'missing') say('Please fill in your name, email and message.', 'err');
+          else throw new Error(j.code || r.status);
+        } catch (_) {
+          say('Sorry, something went wrong. Please email sales@fasthost.hk directly.', 'err');
+        } finally { btn.disabled = false; }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme.js?v=20261224"></script>
+  <title>Compare plans — fasthost.hk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vivid.css?v=20261224"><script>FH_THEME.swap()</script>
+  <style>
+    table.data td.num { font-weight: 800; color: var(--ink); }
+    table.data .sup { color: var(--soft); font-size: 12.5px; }
+  </style>
+</head>
+<body data-page="hosting">
+  <div id="nav-slot"></div>
+  <div id="subnav-slot" data-sub="compare"></div>
+
+  <section class="phero centered">
+    <div class="shape two"></div><div class="shape three"></div>
+    <div class="wrap phero-in">
+      <span class="pill flat">compare plans</span>
+      <h1>Compare plans.</h1>
+      <p class="lede">Every limit and add-on, all plans, side by side.</p>
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="wrap">
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th style="width:22%">Plan</th>
+              <th class="num">Storage</th>
+              <th class="num">Mailboxes</th>
+              <th class="num">Domains</th>
+              <th class="num">Data transfer</th>
+              <th class="num">MySQL databases</th>
+              <th>Support</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+      <div class="tbl-note" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <span>Not sure which to choose, talk to us</span>
+        <a href="contact.html" style="color:var(--blue);font-weight:800">Contact us →</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="foot-slot"></div>
+  <script src="partials.js?v=20261224"></script>
+  <script src="i18n/dict-core.js?v=20261224"></script><script src="i18n/dict-pages.js?v=20261224"></script><script src="i18n/dict-legal.js?v=20261224"></script><script src="i18n/dict-neon.js?v=20261224"></script>
+  <script src="pricing.js?v=20261224"></script><script src="i18n.js?v=20261224"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { tiers } = window.FH_PRICING;
+      document.getElementById('compare-body').innerHTML = tiers.map(t => `
+        <tr class="group"><td colspan="7">${t.name}</td></tr>
+        ${t.plans.map(p => `<tr>
+          <td class="row-h">${p.name}</td>
+          <td class="num">${p.gb} GB</td><td class="num">${p.mail}</td><td class="num">${p.domain}</td>
+          <td class="num">${p.transfer}</td><td class="num">${p.db}</td>
+          <td class="sup">${t.support}</td>
+        </tr>`).join('')}`).join('');
+      if (window.i18n) window.i18n.apply(document.body);
+    });
+  </script>
+</body>
+</html>
